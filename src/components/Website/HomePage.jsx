@@ -91,6 +91,7 @@ const HomePage = () => {
         </div>
       </section>
 
+
       {/* ══════ CATEGORIES ══════ */}
       <section className="py-24 px-6 lg:px-10">
         <div className="max-w-[1400px] mx-auto">
