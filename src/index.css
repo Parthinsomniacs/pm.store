@@ -1,3 +1,71 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #FAFAF9;
+  --bg-alt: #F3F2EF;
+  --text: #141414;
+  --text-muted: #6B7280;
+  --accent: #E85D04;
+  --accent-hover: #D4520A;
+  --border: #E5E5E5;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --radius-full: 999px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+.font-serif { font-family: 'Playfair Display', serif; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Animations */
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes slideIn { from { transform:translateX(100%); } to { transform:translateX(0); } }
+@keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+@keyframes marquee { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+@keyframes spin { from { transform:rotate(0); } to { transform:rotate(360deg); } }
+@keyframes progressBar { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+.animate-fadeUp { animation: fadeUp 0.8s ease-out forwards; }
+.animate-fadeIn { animation: fadeIn 0.6s ease-out forwards; }
+.animate-slideIn { animation: slideIn 0.35s ease-out forwards; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-spin-slow { animation: spin 20s linear infinite; }
+
+/* Utility */
+.hover-scale { transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+.hover-scale:hover { transform: scale(1.03); }
+
+.hover-lift { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.hover-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 60px -10px rgba(0,0,0,0.08); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px; z-index: 9999;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}

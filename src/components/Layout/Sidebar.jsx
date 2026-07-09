@@ -75,7 +75,7 @@ const menuItems = [
     label: "Setings",
   },
 ];
-const Sidebar = ({ collapsed, onToggle, currentPage, onPageChange }) => {
+const Sidebar = ({ collapsed, onToggle, currentPage, onPageChange, onSubPageChange }) => {
   const [expandedItems, setExpandedItems] = useState(new Set(["analytics"]));
   const toggleExpended = (itemid) => {
     const newExpanded = new Set(expandedItems);
@@ -113,9 +113,10 @@ const Sidebar = ({ collapsed, onToggle, currentPage, onPageChange }) => {
         {menuItems.map((item) => {
           return (
             <div key={item.id}>
-              <button className={`w-full flex items-center justify-between p-3 rounded-xl transition-all duration-200 ${currentPage === item.id || item.active ? "bg-linear-to-r from-blue-500 to-purple-600 text-shite shadow-lg shadow-blue-500/25" : "text-slate-600 dark:text-slate-300 hover:bg-slate-500 dark:hover:bg-slate-800/50"}`} onClick={() => {
+              <button className={`w-full flex items-center justify-between p-3 rounded-xl transition-all duration-200 ${currentPage === item.id ? "bg-linear-to-r from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-500/25" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50"}`} onClick={() => {
                 if (item.submenu) {
                   toggleExpended(item.id)
+                  onPageChange(item.id)
                 } else {
                   onPageChange(item.id)
                 }
@@ -132,14 +133,14 @@ const Sidebar = ({ collapsed, onToggle, currentPage, onPageChange }) => {
                     </>
                   )}
                 </div>
-                {!collapsed && item.submenu && <ChevronDown className={`w-4 h-4 transition-transform dark:text-white `} />}
+                {!collapsed && item.submenu && <ChevronDown className={`w-4 h-4 transition-transform dark:text-white ${expandedItems.has(item.id) ? "rotate-180" : ""}`} />}
               </button>
 
               {!collapsed && item.submenu && expandedItems.has(item.id) && (
                 <div className="ml-8 mt-2 space-y-1">
                   {item.submenu.map((subitem) => {
                     return (
-                      <button className='w-full text-left p-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all'>{subitem.label}</button>
+                      <button key={subitem.id} onClick={() => { onPageChange(item.id); onSubPageChange(subitem.id); }} className={`w-full text-left p-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all`}>{subitem.label}</button>
                     )
                   })}
                 </div>

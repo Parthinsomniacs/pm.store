@@ -1,0 +1,85 @@
+{
+  "stats": [
+    {
+      "id": 1,
+      "title": "Total Revenue",
+      "value": "$124,563",
+      "change": "+12.5%",
+      "trend": "up",
+      "icon": "DollarSign",
+      "color": "from-emerald-500 to-teal-600",
+      "bgColor": "bg-emerald-50 dark:bg-emerald-900/20",
+      "textColor": "text-emerald-600 dark:text-emerald-400"
+    },
+    {
+      "id": 2,
+      "title": "Active Users",
+      "value": "8,549",
+      "change": "+8.2%",
+      "trend": "up",
+      "icon": "Users",
+      "color": "from-blue-500 to-indigo-600",
+      "bgColor": "bg-blue-50 dark:bg-blue-900/20",
+      "textColor": "text-blue-600 dark:text-blue-400"
+    },
+    {
+      "id": 3,
+      "title": "Total Orders",
+      "value": "6,832",
+      "change": "-3.1%",
+      "trend": "down",
+      "icon": "ShoppingBag",
+      "color": "from-purple-500 to-pink-600",
+      "bgColor": "bg-purple-50 dark:bg-purple-900/20",
+      "textColor": "text-purple-600 dark:text-purple-400"
+    },
+    {
+      "id": 4,
+      "title": "Growth Rate",
+      "value": "24.5%",
+      "change": "+4.7%",
+      "trend": "up",
+      "icon": "TrendingUp",
+      "color": "from-orange-500 to-red-600",
+      "bgColor": "bg-orange-50 dark:bg-orange-900/20",
+      "textColor": "text-orange-600 dark:text-orange-400"
+    }
+  ],
+  "activities": [
+    {
+      "id": 1,
+      "type": "user",
+      "title": "New user registered",
+      "description": "John Smith created an account",
+      "time": "2 minutes ago"
+    },
+    {
+      "id": 2,
+      "type": "order",
+      "title": "New order received",
+      "description": "Order #3847 for $2,399",
+      "time": "5 minutes ago"
+    },
+    {
+      "id": 3,
+      "type": "payment",
+      "title": "Payment processed",
+      "description": "Invoice #1234 paid successfully",
+      "time": "12 minutes ago"
+    },
+    {
+      "id": 4,
+      "type": "alert",
+      "title": "Low stock alert",
+      "description": "AirPods Pro stock below 50 units",
+      "time": "25 minutes ago"
+    },
+    {
+      "id": 5,
+      "type": "completed",
+      "title": "Order delivered",
+      "description": "Order #3840 delivered to customer",
+      "time": "1 hour ago"
+    }
+  ]
+}

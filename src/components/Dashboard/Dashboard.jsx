@@ -1,4 +1,3 @@
-import React from 'react'
 import StatesGrid from './StatesGrid'
 import ChartSection from './ChartSection'
 import TableSection from './TableSection'

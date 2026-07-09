@@ -1,4 +1,3 @@
-import React from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 const RevenueChart = () => {
 
@@ -17,7 +16,7 @@ const RevenueChart = () => {
         { month: "Dec", revenue: 89000, expenses: 58000 },
     ]
     return (
-        <div className='bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-b-2xl border border-slate-200/50 dark:border-slate-700/50 p-6'>
+        <div className='bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-200/50 dark:border-slate-700/50 p-6'>
             <div className="flex items-center justify-between mb-6">
                 <div>
                     <h3 className="text-xl font-bold text-slate-800 dark:text-white">Revenue Chart</h3>
@@ -54,8 +53,8 @@ const RevenueChart = () => {
                         <YAxis />
                         <Tooltip />
                         <Legend />
-                        <Bar dataKey="revenue" fill="#8884d8" radius={[10, 10, 0, 0]} />
-                        <Bar dataKey="expenses" fill="#82ca9d" radius={[10, 10, 0, 0]} />
+                        <Bar dataKey="revenue" fill="#6366f1" radius={[10, 10, 0, 0]} />
+                        <Bar dataKey="expenses" fill="#94a3b8" radius={[10, 10, 0, 0]} />
                     </BarChart>
                 </ResponsiveContainer>
             </div>
