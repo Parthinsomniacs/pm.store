@@ -28,7 +28,7 @@ const searchablePages = [
   { id: "setings", label: "Settings" },
 ];
 
-const Header = ({ onToggleSidebar, darkMode, onToggleTheme, currentPage, onPageChange, onLogout }) => {
+const Header = ({ onToggleSidebar, darkMode, onToggleTheme, currentPage, onPageChange, onSubPageChange, onLogout }) => {
   const pageInfo = pageTitles[currentPage] || pageTitles.dashboard;
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
@@ -57,11 +57,15 @@ const Header = ({ onToggleSidebar, darkMode, onToggleTheme, currentPage, onPageC
     p.label.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const notifications = [
-    { id: 1, title: "New order received", desc: "Order #3847 from John Smith", time: "2 min ago" },
-    { id: 2, title: "Payment processed", desc: "Invoice #1234 paid successfully", time: "15 min ago" },
-    { id: 3, title: "Low stock alert", desc: "AirPods Pro below 50 units", time: "1 hour ago" },
-  ];
+  // Real orders from localStorage
+  const realOrders = JSON.parse(localStorage.getItem("pm_orders") || "[]");
+  const notifications = realOrders.slice(0, 5).map((order, i) => ({
+    id: order.id,
+    title: "New order received",
+    desc: `${order.id} from ${order.shipping?.name || "Customer"} — $${order.total?.toLocaleString()}`,
+    time: order.date || "Recently",
+  }));
+  const notifCount = realOrders.length;
 
   return (
     <div className='bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50 px-6 py-4 relative z-50'>
@@ -143,7 +147,7 @@ const Header = ({ onToggleSidebar, darkMode, onToggleTheme, currentPage, onPageC
             <button onClick={() => setShowNotifications(!showNotifications)}
               className='relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors'>
               <Bell className='w-5 h-5' />
-              <span className='absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center'>3</span>
+              <span className='absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center'>{notifCount || 0}</span>
             </button>
             {showNotifications && (
               <div className="absolute top-full right-0 mt-2 w-80 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl z-[999] overflow-hidden">
@@ -157,7 +161,7 @@ const Header = ({ onToggleSidebar, darkMode, onToggleTheme, currentPage, onPageC
                     <p className="text-xs text-slate-400 mt-1">{n.time}</p>
                   </div>
                 ))}
-                <button className="w-full p-3 text-sm text-blue-600 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">View All Notifications</button>
+                <button onClick={() => { setShowNotifications(false); onPageChange("ecommerce"); if(onSubPageChange) onSubPageChange("orders"); }} className="cursor-pointer w-full p-3 text-sm text-blue-600 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">View All Orders</button>
               </div>
             )}
           </div>

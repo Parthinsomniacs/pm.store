@@ -33,7 +33,19 @@ const ProductsPage = () => {
     if (q) setSearchQuery(q);
   }, [searchParams]);
 
-  let filtered = allProducts.filter((p) => {
+  // Merge admin-added products + filter disabled ones
+  const adminProducts = JSON.parse(localStorage.getItem("pm_admin_products") || "[]");
+  const adminNewProducts = adminProducts.filter(p => p.isNew && p.enabled).map(p => ({
+    ...p, price: p.priceNum || Number(p.price?.replace("$", "")), displayPrice: p.price, rating: p.rating || 4.5, reviews: p.sales || 0, badge: "New",
+  }));
+
+  // Check which default products are disabled in admin
+  const disabledNames = adminProducts.filter(p => !p.enabled).map(p => p.name);
+  const enabledDefaults = allProducts.filter(p => !disabledNames.includes(p.name));
+
+  const combinedProducts = [...adminNewProducts, ...enabledDefaults];
+
+  let filtered = combinedProducts.filter((p) => {
     const matchCategory = selectedCategory === "All" || p.category === selectedCategory;
     const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchCategory && matchSearch;
@@ -110,7 +122,7 @@ const ProductsPage = () => {
               </div>
               <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-50">
                 <span className="text-lg font-bold text-[#1a1a2e]">{product.displayPrice}</span>
-                <button onClick={() => addToCart(product)} className="w-9 h-9 bg-[#1a1a2e] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition-colors duration-300">
+                <button onClick={() => addToCart(product)} className="w-9 h-9 bg-[#1a1a2e] rounded-full flex items-center justify-center text-white hover:bg-[#FF6B35] transition-colors duration-300 cursor-pointer">
                   <ShoppingBag className="w-4 h-4" />
                 </button>
               </div>

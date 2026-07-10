@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Zap, Eye, EyeOff, Lock, Mail } from "lucide-react";
 
 const Login = ({ onLogin }) => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("admin@pmstore.com");
+  const [password, setPassword] = useState("admin123");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -98,12 +98,6 @@ const Login = ({ onLogin }) => {
             </button>
           </form>
 
-          {/* Demo Credentials */}
-          <div className="mt-6 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl">
-            <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-1">Demo Credentials:</p>
-            <p className="text-xs text-blue-600 dark:text-blue-300">Email: admin@pmstore.com</p>
-            <p className="text-xs text-blue-600 dark:text-blue-300">Password: admin123</p>
-          </div>
         </div>
       </div>
     </div>

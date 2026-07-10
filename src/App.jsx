@@ -55,7 +55,7 @@ const App = () => {
           onSubPageChange={setSubPage}
         />
         <div className="flex-1 flex flex-col overflow-hidden">
-          <Header sideBarCollapsed={sideBarCollapsed} onToggleSidebar={() => SetSidebarCollapsed(!sideBarCollapsed)} darkMode={darkMode} onToggleTheme={() => setDarkMode(!darkMode)} currentPage={currentPage} onPageChange={SetCurrentPage} onLogout={handleLogout} />
+          <Header sideBarCollapsed={sideBarCollapsed} onToggleSidebar={() => SetSidebarCollapsed(!sideBarCollapsed)} darkMode={darkMode} onToggleTheme={() => setDarkMode(!darkMode)} currentPage={currentPage} onPageChange={SetCurrentPage} onSubPageChange={setSubPage} onLogout={handleLogout} />
           <main className='flex-1 overflow-y-auto bg-transparent'>
             <div className="p-6 space-y-6">
               {currentPage === "dashboard" && <Dashboard />}

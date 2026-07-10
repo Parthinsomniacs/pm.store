@@ -1,15 +1,33 @@
 import { Package, AlertTriangle, CheckCircle, Search, Filter } from "lucide-react";
 
-const inventoryData = [
-  { id: 1, name: "MacBook Pro 16\"", sku: "MBP-16-M3", stock: 45, minStock: 20, category: "Laptops", status: "in-stock", lastRestocked: "2024-01-10" },
-  { id: 2, name: "iPhone 15 Pro", sku: "IP15-PRO-256", stock: 120, minStock: 50, category: "Phones", status: "in-stock", lastRestocked: "2024-01-12" },
-  { id: 3, name: "AirPods Pro", sku: "APP-2ND-GEN", stock: 12, minStock: 50, category: "Audio", status: "low-stock", lastRestocked: "2024-01-05" },
-  { id: 4, name: "iPad Air", sku: "IPA-M2-64", stock: 85, minStock: 30, category: "Tablets", status: "in-stock", lastRestocked: "2024-01-08" },
-  { id: 5, name: "Apple Watch Ultra", sku: "AW-ULTRA-49", stock: 8, minStock: 20, category: "Wearables", status: "low-stock", lastRestocked: "2024-01-03" },
-  { id: 6, name: "Magic Keyboard", sku: "MK-TOUCH-ID", stock: 200, minStock: 40, category: "Accessories", status: "in-stock", lastRestocked: "2024-01-14" },
-  { id: 7, name: "Studio Display", sku: "SD-27-5K", stock: 0, minStock: 10, category: "Displays", status: "out-of-stock", lastRestocked: "2023-12-20" },
-  { id: 8, name: "Mac Mini M2", sku: "MM-M2-512", stock: 35, minStock: 15, category: "Desktops", status: "in-stock", lastRestocked: "2024-01-11" },
+const baseInventoryData = [
+  { id: 1, name: "MacBook Pro 16\"", sku: "MBP-16-M3", stock: 45, minStock: 20, category: "Laptops", lastRestocked: "2024-01-10" },
+  { id: 2, name: "iPhone 15 Pro", sku: "IP15-PRO-256", stock: 120, minStock: 50, category: "Phones", lastRestocked: "2024-01-12" },
+  { id: 3, name: "AirPods Pro", sku: "APP-2ND-GEN", stock: 12, minStock: 50, category: "Audio", lastRestocked: "2024-01-05" },
+  { id: 4, name: "iPad Air", sku: "IPA-M2-64", stock: 85, minStock: 30, category: "Tablets", lastRestocked: "2024-01-08" },
+  { id: 5, name: "Apple Watch Ultra", sku: "AW-ULTRA-49", stock: 8, minStock: 20, category: "Wearables", lastRestocked: "2024-01-03" },
+  { id: 6, name: "Magic Keyboard", sku: "MK-TOUCH-ID", stock: 200, minStock: 40, category: "Accessories", lastRestocked: "2024-01-14" },
+  { id: 7, name: "Studio Display", sku: "SD-27-5K", stock: 0, minStock: 10, category: "Displays", lastRestocked: "2023-12-20" },
+  { id: 8, name: "Mac Mini M2", sku: "MM-M2-512", stock: 35, minStock: 15, category: "Desktops", lastRestocked: "2024-01-11" },
 ];
+
+// Reduce stock based on placed orders
+const getInventoryData = () => {
+  const orders = JSON.parse(localStorage.getItem("pm_orders") || "[]");
+  const soldMap = {};
+  orders.forEach((order) => {
+    order.items?.forEach((item) => {
+      const name = item.name;
+      soldMap[name] = (soldMap[name] || 0) + (item.quantity || 1);
+    });
+  });
+  return baseInventoryData.map((item) => {
+    const sold = soldMap[item.name] || 0;
+    const newStock = Math.max(0, item.stock - sold);
+    const status = newStock === 0 ? "out-of-stock" : newStock < item.minStock ? "low-stock" : "in-stock";
+    return { ...item, stock: newStock, status };
+  });
+};
 
 const getStockStatus = (status) => {
   switch (status) {
@@ -21,6 +39,7 @@ const getStockStatus = (status) => {
 };
 
 const Inventory = () => {
+  const inventoryData = getInventoryData();
   const totalItems = inventoryData.reduce((acc, item) => acc + item.stock, 0);
   const lowStockItems = inventoryData.filter((item) => item.status === "low-stock").length;
   const outOfStockItems = inventoryData.filter((item) => item.status === "out-of-stock").length;
